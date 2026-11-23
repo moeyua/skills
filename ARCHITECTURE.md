@@ -21,7 +21,7 @@ THIRD_PARTY_NOTICES.md  # 改编来源与许可证
 ## 技术栈
 
 - **Markdown**：skill 本身。
-- **[skills](https://www.npmjs.com/package/skills) CLI**：负责安装。`pnpm install` 会触发根包的 `install` 脚本，把全部 skill 全局装到 Claude Code 和 Codex。
+- **[skills](https://www.npmjs.com/package/skills) CLI**：负责安装。`pnpm install` 会触发根包的 `install` 脚本，把全部 skill 全局装到 Claude Code、Codex 和 Antigravity。
 - **vite-plus**：`vp check` 负责格式、lint 和类型检查，`vp test` 跑测试。
 - **原生 TypeScript + vite**：`site/` 浏览站，构建时用 `import.meta.glob` 读入 `skills/` 下的全部文件，`marked` 渲染 Markdown，`yaml` 解析 frontmatter。不用前端框架。
 - **pnpm、Node 24**。

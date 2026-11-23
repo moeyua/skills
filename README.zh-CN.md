@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-我自己用的 Claude Code / Codex skills。每个 skill 只做一件事，写的是具体怎么做、产出长什么样。
+我自己用的 Claude Code / Codex / Antigravity skills。每个 skill 只做一件事，写的是具体怎么做、产出长什么样。
 
 ## 日常流程
 
@@ -39,7 +39,7 @@ explore → shape → plan → implement → verify → release
 pnpm install
 ```
 
-`install` 脚本会执行 `skills add . -g -a claude-code -a codex -y`，全局安装到 Claude Code 和 Codex。只装某一个：
+`install` 脚本会执行 `skills add . -g -a claude-code -a codex -a antigravity -y`，全局安装到 Claude Code、Codex 和 Antigravity。只装某一个：
 
 ```bash
 npx skills add . --skill plan

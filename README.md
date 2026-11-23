@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-The Claude Code / Codex skills I use. Each skill does one job and says how to do it and what the output looks like.
+The Claude Code / Codex / Antigravity skills I use. Each skill does one job and says how to do it and what the output looks like.
 
 ## The usual flow
 
@@ -41,7 +41,7 @@ The nine kinds of docs are a project's long-term memory: implement, shape, and s
 pnpm install
 ```
 
-The `install` script runs `skills add . -g -a claude-code -a codex -y`. To add one skill:
+The `install` script runs `skills add . -g -a claude-code -a codex -a antigravity -y`. To add one skill:
 
 ```bash
 npx skills add . --skill plan

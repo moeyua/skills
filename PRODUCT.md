@@ -1,6 +1,6 @@
 # Skills
 
-我自己用的 Claude Code / Codex skill 集合，也就是我的 harness：它决定 agent 在我所有项目里怎么干活。
+我自己用的 Claude Code / Codex / Antigravity skill 集合，也就是我的 harness：它决定 agent 在我所有项目里怎么干活。
 
 ## 原则
 
