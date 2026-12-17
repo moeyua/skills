@@ -11,7 +11,10 @@ Two branches sharing one 10-lens visual baseline: **Critique** (evaluating an ex
 
 Before critiquing or writing UI inside a repository, check for `DESIGN.md`:
 
-- **`DESIGN.md` exists**: Read it first, then inspect the live code files it points to—theme/token stylesheets (`@theme`, `globals.css`, CSS variables), the UI primitive directory (`components/ui/`), the single icon entrypoint, and any static UI verification script. Documented project rules and live code tokens override the generic baseline below whenever they conflict.
+- **`DESIGN.md` exists**:
+  - Read it first, then inspect the live code files it points to—or, if an older `DESIGN.md` lacks file pointers, locate the repo's theme/token stylesheets (`@theme`, `globals.css`, CSS variables), UI primitive directory (`components/ui/`), single icon entrypoint, and any static UI verification script yourself.
+  - Documented project rules and live code tokens override the generic baseline below whenever they conflict. When hardcoded values or class names in `DESIGN.md` contradict the live code, report both and ask the user which is authoritative instead of trusting a drifted doc.
+  - If `DESIGN.md` deviates from the `docs` skill's thin format (copied token tables, feature component inventories, business behavior, or appended migration history), finish the requested UI task without adding more bloat to it, then note the drift in one line and offer to reshape `DESIGN.md` to the thin format (or run `/setup` to move misplaced content into `specs/`, `ARCHITECTURE.md`, and `docs/adr/`).
 - **`DESIGN.md` is missing**:
   - Inside a UI repository, ask the user whether to create a thin `DESIGN.md` (following the `docs` skill's `DESIGN.md` format: code pointers + visual principles + top-level layout shells, never copied token tables or feature behavior). If they decline or defer, inspect the repo's existing theme stylesheets and UI primitives directly and proceed without blocking.
   - For a standalone external screenshot or URL outside a UI repository, skip asking about `DESIGN.md`.
