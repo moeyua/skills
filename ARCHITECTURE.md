@@ -4,7 +4,7 @@
 
 ```
 skills/
-├── engineering/        # 开发流程：explore、shape、plan、implement、verify、debug、review、release、docs、setup
+├── engineering/        # 开发流程：explore、shape、plan、implement、verify、debug、review、design、release、docs、setup
 └── productivity/       # 通用：handoff、explain
 site/                   # 浏览全部 skill 的网页：pnpm dev 本地打开，pnpm build:site 输出到 site/dist/
 docs/adr/               # 本仓库的架构决策记录
@@ -31,16 +31,17 @@ THIRD_PARTY_NOTICES.md  # 改编来源与许可证
 skill 之间只按名字互相提及（比如"用 `debug` skill"），不跨目录链接文件，所以单独安装某一个 skill 也不会出现断链。
 
 ```
-explore ──读──▶  项目文档  ◀──写── shape / implement / setup
-                   ▲
-                   │ 格式
-                  docs
+explore / design ──读──▶  项目文档  ◀──写── shape / implement / design / setup
+                            ▲
+                            │ 格式
+                           docs
 ```
 
 - **docs** 是共用的格式库，九类项目文档的格式只在这里存一份。它可以被模型自动调用，所以其他 skill 都能调到它。
 - **setup**、**handoff**、**explain** 只能手动调用，不占常驻上下文。
 - **implement** 推送和 **release** 发版都照项目的 RELEASE.md 做，skill 里不写死 PR、预览、版本号这类按项目变化的选择。
 - **implement** 会调用 debug 和 verify；**shape** 结束时会提议用 plan 把结论写下来。
+- **design** 读项目的 DESIGN.md 并顺着指针检查真实主题样式、基础组件与静态 UI 门禁；项目缺 DESIGN.md 时提议按 docs 的格式创建。
 
 ## 架构不变量
 

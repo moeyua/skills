@@ -9,7 +9,7 @@
 ```
 setup（每个项目一次）
 explore → shape → plan → implement → verify → release
-                           ↘ debug / review（随时调用）
+                           ↘ design / debug / review（随时调用）
 ```
 
 任何一步都可以单独用，不必按顺序走。
@@ -24,6 +24,7 @@ explore → shape → plan → implement → verify → release
 | [verify](./skills/engineering/verify/SKILL.md)       | 真的去用一遍，逐条对照预期，每条标明实测、推断还是猜测                                                                                      | "验证一下"、"跑测试"                       |
 | [debug](./skills/engineering/debug/SKILL.md)         | 先造一个能复现 bug 的回路，再假设、插桩、修复、补回归测试                                                                                   | "这里坏了"、"报错了"、"变慢了"             |
 | [review](./skills/engineering/review/SKILL.md)       | 两个子 agent 并行审阅：是否合项目规范、是否合需求                                                                                           | "review 一下这个分支"                      |
+| [design](./skills/engineering/design/SKILL.md)       | 评审界面（截图/页面/Figma/代码）或在写/改 UI 时对照 DESIGN.md、代码真源与 10 维基线把关                                                     | "看看这个页面"、写或改 UI 时               |
 | [release](./skills/engineering/release/SKILL.md)     | 按 RELEASE.md 打 tag、建 GitHub Release，确认部署结果                                                                                       | "发版"                                     |
 | [docs](./skills/engineering/docs/SKILL.md)           | 九类项目文档的格式（specs、PRODUCT、ARCHITECTURE、DESIGN、ROADMAP、README、GLOSSARY、ADR、RELEASE）                                         | 其他 skill 读写项目文档时自动查阅          |
 | [handoff](./skills/productivity/handoff/SKILL.md)    | 把当前会话压缩成交接文档                                                                                                                    | 换会话前，手动 `/handoff`                  |
@@ -31,7 +32,7 @@ explore → shape → plan → implement → verify → release
 
 ## 项目文档
 
-九类文档是项目的长期记忆：implement、shape、setup 写，explore 读，格式统一由 docs 提供。其中 RELEASE.md 记录项目的改动是直接推还是走 PR、怎么发版，implement 和 release 都照它做。哪类文档管什么，见 [memory-catalog](./skills/engineering/docs/references/memory-catalog.md)。
+九类文档是项目的长期记忆：implement、shape、design、setup 写，explore、design 读，格式统一由 docs 提供。其中 RELEASE.md 记录项目的改动是直接推还是走 PR、怎么发版，implement 和 release 都照它做。哪类文档管什么，见 [memory-catalog](./skills/engineering/docs/references/memory-catalog.md)。
 
 ## 安装
 
