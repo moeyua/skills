@@ -1,60 +1,25 @@
 # Design format — `DESIGN.md`
 
-The project's **visual identity**, written so a coding agent can implement it consistently. Adopts the `design.md` spec (Google Labs, `google-labs-code/design.md`): a two-layer file — machine-readable design **tokens** in YAML front matter, plus human-readable design **rationale** in markdown prose. Only for projects with a UI / visual identity — a pure library / CLI / backend doesn't need it.
+The project's **visual system and UI discipline**, kept thin (aim for under 80 lines) so it neither drifts from code nor bloats agent context. Only for projects with a UI or visual identity; a library, CLI, or backend doesn't need one.
 
-Design is the _visual identity only_. Interaction flows, user journeys, and behavior are **not** design's job — those describe behavior and belong in the behavior contract (`specs/`).
+Code holds exact token values and component definitions. `DESIGN.md` points to those live files and records what code alone doesn't express: visual intent, scale limits, top-level layout shells, and visual bans.
 
 ## Sections
 
-A `DESIGN.md` has two layers.
+Use only the sections the project needs:
 
-### Layer 1 — YAML front matter (the normative token values)
-
-Delimited by `---` at the top of the file. Machine-readable design tokens — the exact values an agent implements against. They are normative.
-
-```yaml
----
-name: <string>
-description: <string> # optional
-version: <string> # optional
-colors:
-  <token-name>: <Color> # hex, rgb(), oklch(), or a named CSS color
-typography:
-  <token-name>: <Typography> # fontFamily / fontSize / fontWeight / lineHeight / ...
-rounded:
-  <scale-level>: <Dimension> # border-radius scale
-spacing:
-  <scale-level>: <Dimension | number>
-components:
-  <component-name>:
-    <prop>: <value | {path.to.token}>
-    # valid props: backgroundColor / textColor / typography / rounded / padding / size / height / width
----
-```
-
-Token values accept hex/CSS colors, dimensions (with units), typography objects, and references to other tokens in `{path.to.token}` form.
-
-### Layer 2 — markdown prose (the rationale: why, and how to apply)
-
-`##` sections. Any may be omitted, but those present must appear in this canonical order:
-
-1. **Overview** — brand positioning and design philosophy.
-2. **Colors** — palette context and what each color token means / when to use it.
-3. **Typography** — font families, sizes, weights, and their usage.
-4. **Layout** — the spatial system and spacing scale.
-5. **Elevation & Depth** — shadow and layering conventions.
-6. **Shapes** — border-radius and geometric principles.
-7. **Components** — UI element specifications.
-8. **Do's and Don'ts** — usage guidance.
-
-**Tokens are the normative values; the prose says why those values exist and how to apply them.** Use only the sections the project needs — a small UI may be just Overview + Colors + Typography.
+- **代码真源与门禁 / Source of truth & gates** — file paths to the canonical theme/token stylesheet(s) (e.g. `@theme` / `globals.css`), UI primitive directory (`components/ui/`), single icon entrypoint, and any static UI verification command (e.g. `pnpm ui:verify`, Stylelint). Point to the files; never copy hex tables, spacing maps, or YAML token blocks once code exists. (Before any stylesheet exists in a brand-new project, note only the chosen base palette and scales briefly, then replace them with file pointers as soon as the theme file lands.)
+- **视觉原则 / Visual principles** — visual positioning, mood, and cross-screen invariants: color roles (structural neutrals vs. interactive accents, light/dark policy), typography scale limits and numeric/CJK rules, spatial and surface hierarchy (whitespace and surface tint before borders), radius/material rules, icon and motion restraint.
+- **顶层版式模式 / Layout shells** — the 2–4 top-level page shells or layout archetypes, when each applies, and which shell component implements it. Stop at top-level shells; do not catalog every feature page or dialog.
+- **(可选) 平台差异与视觉禁令 / Platform differences & Do's/Don'ts** — visual or window-chrome differences across targets (macOS vs. Windows, desktop vs. mobile/mini-program) and explicit visual bans (e.g. no nested bordered cards, no decorative icons on text buttons, no arbitrary CSS utility escapes).
 
 ## Source
 
-The maintainer's stated design intent + design files / mockups / an existing design system, expressed in the `design.md` shape above. Do not invent visual rules, tokens, or positioning the maintainer never set. Omit or ask about the unsupported decision, and continue unrelated edits grounded in the existing design authority.
+The maintainer's stated visual decisions and the live theme/primitive files in the repository. Never invent aesthetic rules or positioning the maintainer didn't set; omit or ask about unsupported claims. When a rule can be checked mechanically (banning arbitrary font sizes, raw hex values, or direct icon-library imports), prefer enforcing it in a static gate script and linking that command under _Source of truth & gates_ rather than stacking micro-rules in prose.
 
 ## Boundary
 
-- **Visual identity only.** Not interaction flows, user journeys, or screen-by-screen behavior (those describe behavior — record them in `specs/`); not information architecture.
-- Not technical architecture (that's `ARCHITECTURE.md`); not the behavior contract (that's `specs/`).
-- No future / deferred design ideas — those go to `ROADMAP.md`.
+- **No duplicated token tables or component inventories.** Restating hex values, pixel scales, or a full list of feature components creates a second source of truth that drifts from CSS and TypeScript.
+- **Visual identity and top-level layout shells only.** Feature-specific interaction rules, state thresholds, menu contents, and window lifecycle behavior belong in `specs/`.
+- **Not technical architecture or build pipelines.** Bundler plugins, hook internals, and module dependency layers belong in `ARCHITECTURE.md`.
+- **Current state only.** Edit in place; never append migration history ("removed X in favor of Y") or decision logs—why a trade-off was made belongs in an ADR (`docs/adr/`). Deferred design ideas belong in `ROADMAP.md`.

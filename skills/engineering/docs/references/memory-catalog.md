@@ -37,11 +37,11 @@
 
 ## DESIGN
 
-- **Purpose**:视觉身份，包括颜色、字体、间距、形状、token 与组件视觉规范。
+- **Purpose**:视觉体系与界面纪律：主题/原语与静态 UI 门禁的代码真源指针、视觉意图与收口原则、顶层版式模式与视觉禁令。
 - **Audience**:internal
 - **When needed**:项目有 UI 或视觉身份时；纯库、CLI、后端通常不需要。
-- **Source**:维护者已定规则、设计稿与现有设计系统。
-- **Boundary**:不记录交互行为/用户旅程、技术架构或未来设想。
+- **Source**:维护者已定的视觉决定，以及仓库中真实的主题样式与基础 UI 原语代码。
+- **Boundary**:不抄写代码里已有的 Token 数值表或全站业务组件清单；不记录具体业务交互行为（归 spec）、构建与模块架构（归 ARCHITECTURE）、迁移历史与决策理由（归 ADR）或未来设想（归 ROADMAP）。
 - **Format**:`formats/design.md`
 
 ## ROADMAP
