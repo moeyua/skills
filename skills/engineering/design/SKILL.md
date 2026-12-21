@@ -1,80 +1,58 @@
 ---
 name: design
-description: "Critique existing UI (screenshots, live pages, Figma frames, frontend code) or guide building and refining interfaces against project visual tokens and a 10-lens design baseline. Use when reviewing UI quality, designing or styling a screen or component, or fixing generic AI-looking UI."
+description: "Build, redesign, prototype, or critique UI screens and components: inspect the live UI and DESIGN.md first, verify rendered screenshots with DOM checks and parallel sub-agents, and sign off on visual craft before delivery. Use whenever creating or changing frontend UI, proposing visual demos, or reviewing screenshots, pages, Figma frames, or UI code."
 ---
 
 # Design
 
-Two branches sharing one 10-lens visual baseline: **Critique** (evaluating an existing screen without jumping straight into code edits) and **Build** (creating or refining UI in code). Reply in the user's language.
+Reply in the user's language.
 
-## 1. Ground in the project's visual system
+- **Structure and numbers, never pretentious adjectives.** State observable layout, control, token, and metric changes ("remove the 4 header boxes; pin the stem `96px` from top"). Cut empty aesthetic filler ("warm breathing room", "immersive flow state", "crafted darkroom vibe").
+- **Show a simple Demo on perceptual forks.** When comparing visual styles, themes, or layout directions that prose structure cannot settle—or whenever the user asks for a demo—show a working visual prototype instead of describing aesthetics in text:
+  - Inside a runnable frontend repo, prefer a temporary preview route or toggle built on the project's real tokens, primitives, and data (remove temporary preview wiring once settled).
+  - For greenfield exploration or cross-platform concept comparison, write a self-contained HTML prototype in a scratch directory **outside** the repo—still using the project's real palette, fonts, logos/media, real copy, and existing functional blocks (zero fake SVG wave art, decorative emojis, or deleted features).
+  - Render, screenshot, and inspect the demo yourself (`read_file`) to fix broken layout or AI slop before showing it (skip the 3-way sub-agent audit on exploratory demos; run the full audit once a direction is chosen and built).
 
-Before critiquing or writing UI inside a repository, check for `DESIGN.md`:
+## 1. Look before touching or judging UI
 
-- **`DESIGN.md` exists**:
-  - Read it first, then inspect the live code files it points to—or, if an older `DESIGN.md` lacks file pointers, locate the repo's theme/token stylesheets (`@theme`, `globals.css`, CSS variables), UI primitive directory (`components/ui/`), single icon entrypoint, and any static UI verification script yourself.
-  - Documented project rules and live code tokens override the generic baseline below whenever they conflict. When hardcoded values or class names in `DESIGN.md` contradict the live code, report both and ask the user which is authoritative instead of trusting a drifted doc.
-  - If `DESIGN.md` deviates from the `docs` skill's thin format (semicolon-packed prose walls without dimension subheadings, copied token/CSS-property dumps, feature component inventories, single-component exceptions, inline decision citations, business behavior, or migration history), finish the requested UI task without adding more bloat to it, then note the drift in one line and offer to reshape `DESIGN.md` (or run `/setup` to route misplaced content into `specs/`, `ARCHITECTURE.md`, and `docs/adr/`).
-- **`DESIGN.md` is missing**:
-  - Inside a UI repository, ask the user whether to create a thin `DESIGN.md` (following the `docs` skill's `DESIGN.md` format: code-entrypoint table + core principles + dimension subheadings + top-level layout shells, one rule per short bullet, never copied token tables or feature behavior). If they decline or defer, inspect the repo's existing theme stylesheets and UI primitives directly and proceed without blocking.
-  - For a standalone external screenshot or URL outside a UI repository, skip asking about `DESIGN.md`.
+Before proposing UI changes, building a demo, or editing frontend code inside a repository:
 
-## 2. Take the branch that fits the request
+1. **Read `DESIGN.md` and live code truth**:
+   - **`DESIGN.md` exists**: Read it, then inspect the live files it points to (or locate them yourself if pointers are missing)—theme/token stylesheets (`@theme`, `globals.css`, CSS variables), `components/ui/`, the single icon entrypoint, and any static UI verification script. When `DESIGN.md` contradicts live code, report both and ask the user which is authoritative. If `DESIGN.md` has drifted from the `docs` skill's thin format (prose walls without dimension subheadings, copied token/CSS dumps, component inventories, single-component exceptions, inline decision IDs, business behavior, or migration logs), finish the UI task without adding bloat, then offer in one line to reshape it (or suggest `/setup`).
+   - **`DESIGN.md` is missing**: Inside a UI repo, ask whether to create a thin `DESIGN.md` (following the `docs` skill's `DESIGN.md` format); if declined or deferred, inspect the repo's stylesheets and primitives directly without blocking. Skip asking for standalone external screenshots or URLs.
+2. **Inspect target screens, sibling screens, and platform configs**:
+   - Read the target screen (plus 1–2 adjacent sibling screens under the same layout shell when adding or redesigning a view) so new work shares **underlying tokens and primitives**, not copy-pasted CSS that merely looks similar.
+   - Check platform config constraints (`app.json` / `page.json` native navigation and capsule rules in Mini Programs, desktop titlebar insets, mobile safe areas).
+   - **Inventory existing functional blocks** (banners, progress bars, notices, actions) on any screen being redesigned: preserve every existing feature unless the user explicitly asked to add or remove functionality—never delete features to look "minimal", and never invent filler tabs or duplicate CTAs to look "designed".
+3. **See the current rendered UI**:
+   - When the app can run or preview locally, open the current screen (or sibling screen), save a **Before** screenshot to an out-of-repo scratch directory, and inspect the PNG yourself (`read_file`).
+   - When redesigning an existing screen on a target you cannot render locally (such as native WeChat Mini Program chrome or a device-only view) and no current screenshot exists in the conversation or repo, **ask the user for a screenshot of the current screen instead of guessing from markup**.
+
+Before writing code in **Build** mode, state a 3–4 line **Observed Baseline**: files/configs checked, project tokens & primitives to reuse, existing functional blocks preserved, and what the current rendered screen looks like.
+
+## 2. Critique or Build
+
+Consult [references/lenses.md](references/lenses.md) for the deterministic DOM scan and atomic 10-lens checklist, and [references/parallel-audit.md](references/parallel-audit.md) for the 3-way parallel audit.
 
 ### Critique (screenshots, live pages, Figma frames, or existing UI code)
 
-Hold back code edits until the user responds and directs what to change.
+Hold back code edits until the user directs what to change.
 
-- **Only what is observable.** Label claims honestly: token usage, pixel values, and contrast ratios read from source or live DOM are **measured**; values judged from a raster screenshot are **estimates** (state assumed viewport scale, such as `~1440px desktop 1x` or `~390px mobile 3x`, and write `looks below 4.5:1 (estimate)`).
-- **Separate facts from judgement calls.** State clear breaches of `DESIGN.md` or the baseline plainly along with what they cost the user; frame genuine trade-offs as pointed questions.
-- **Rank by leverage.** Scan all 10 lenses silently and surface only what most improves the next iteration, starting with anything that blocks reading or acting.
-
-On a first pass, use this structure (omit any section with nothing worth saying; at most **5 facts** and **3 questions**):
-
-```markdown
-### Screen job
-
-[One line: who this screen serves, its single primary job, and its primary action. Invite correction if your read is off.]
-
-### What's off
-
-- [Observable issue and what it costs the user — measured or estimate.] `[Lens]`
-
-### Questions to push it
-
-1. [Specific trade-off question that makes the user re-examine a choice.] `[Lens]`
-
-### Next 10-minute experiment
-
-[One small, concrete change worth trying right away.]
-
-### Holding up well
-
-[One specific strength and why it works — include only when genuinely earned.]
-```
-
-On follow-up answers or revised versions, drop the template: reply in a few short paragraphs noting what improved (and which lens it serves), what still drags, and one next-layer question.
+- For a repository screen or live URL, capture the screenshot matrix to an out-of-repo scratch folder, run the DOM scan in [references/lenses.md](references/lenses.md), inspect every PNG yourself (`read_file`), and run the **3-way parallel sub-agent audit** in [references/parallel-audit.md](references/parallel-audit.md)—reporting the Cold-Eye `SHIP`/`REWORK` verdict, ranked must-fix defects, open trade-off questions, and the full 10-lens evidence table with zero omitted rows.
+- Only when the user explicitly asks for a quick glance on a single pasted image or follow-up tweak, reply concisely in a single pass, labeling raster pixel/contrast reads as `estimate` (versus `measured` from source or DOM).
 
 ### Build (creating or modifying screens and components)
 
-1. **Align skeleton before styling.** Before writing UI code, state in 2–3 lines: (a) the screen's single primary job and action hierarchy, (b) which existing layout shell and UI primitives from the codebase you will reuse, and (c) which existing typography, surface, and accent tokens apply. Reuse project primitives and semantic classes; never introduce raw hex colors, arbitrary font-size utilities, one-off border radii, or direct icon-library imports that bypass the project's icon entrypoint.
-2. **Design real states, not happy-path demos.** Cover empty, loading, error, partial, and long-text/dense-data overflow states alongside the default view. Give every empty, blocked, or error state a clear action forward, and verify layout resilience against uneven, realistic strings rather than uniform placeholder words.
-3. **Audit and verify the real result.**
-   - Check your change against `DESIGN.md` and all 10 lenses below, stripping decorative clutter that fails `[Restraint & Anti-Slop]`.
-   - Run the project's static UI gate (if one exists) alongside typecheck and lint. When a codebase has no UI gate and you see recurring mechanical escapes (arbitrary utilities, raw colors, bypassed primitive imports), suggest codifying the rule in a static check script rather than appending micro-rules to `DESIGN.md`.
-   - Open and inspect the rendered UI in a browser when runnable (checking target viewports and `prefers-reduced-motion`); if live rendering isn't possible, state plainly that visual checks were inferred from source.
+1. **Build with real primitives, real copy, and full states.** Reuse project layout shells, UI primitives, icon entrypoints, and semantic classes (zero raw hex codes, arbitrary font-size escapes, one-off radii, or bypassed icon imports). Design `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`, and long-text/dense-data overflow states together, using real domain copy (zero developer test-stub strings).
+2. **Run static gates.** Run the project's static UI gate (if any) alongside typecheck and lint. When you spot recurring mechanical escapes in a repo without a UI gate, suggest codifying a static check script rather than appending micro-rules to `DESIGN.md`.
+3. **Verify the rendered UI by blast radius** (store all screenshots outside the repo; **always inspect every PNG yourself with `read_file`**—never rely solely on a browser helper's text summary):
+   - **Targeted small tweak** (a single local adjustment the user named): capture and visually inspect the affected view(s) and states, then complete **Step 3 (Designer Sign-off)**.
+   - **New screen, layout/theme redesign, or multi-component UI work**: capture the full viewport/theme/scroll screenshot matrix, run the DOM scan in [references/lenses.md](references/lenses.md), inspect every PNG yourself (`read_file`), and run the **3-way parallel sub-agent audit** in [references/parallel-audit.md](references/parallel-audit.md) (including the zero-source **Cold-Eye Aesthetic & UX Director**). Fix every `FAIL` and `REWORK` finding, re-capture, and re-read screenshots (at most 2 parallel audit rounds) before moving to **Step 3**.
 
-## 3. Design baseline (10 lenses)
+## 3. Designer sign-off ("Does it actually look good?")
 
-Project rules in `DESIGN.md` override any conflicting default below. Tag findings and self-checks with the lens name.
+Passing token rules and DOM checks does not mean a screen looks good. Before delivering any UI or demo, inspect the **final rendered PNGs cold**—as a designer putting your name on the product:
 
-- **`[Intent & Hierarchy]`**: One screen, one primary job, one unmistakable primary action (peer-metric dashboards may need zero primary CTA). Build hierarchy through position, whitespace, contrast, and surface tint rather than inflating font sizes everywhere; the screen's purpose should still read clearly with color and effects stripped back.
-- **`[Typography]`**: Use **3 font sizes or fewer** per screen or section (add a 4th only when dense multi-tier data truly requires it); differentiate roles with weight, contrast, spacing, and alignment before adding another size. Keep reading measure comfortable (~45–75 Latin chars or ~22–38 CJK chars), apply `tabular-nums` to counts, prices, versions, and timestamps, and style each text role (title, body, label, value, action, metadata) identically across the product.
-- **`[Layout & Spacing]`**: Align edges to an explicit or implicit column grid so lines of continuation connect related sections. Keep spacing tighter within a group than between groups. Separate regions in strict order—**whitespace first, subtle surface tint second, hairline border last**—and eliminate box-inside-box nested cards.
-- **`[Color & Contrast]`**: Separate structural neutrals (surfaces, body copy, dividers) strictly from interactive accents (links, primary actions, active states); never reuse an interactive accent hue for static decoration. Anchor product UI on one coherent neutral ramp (matched warm or cool) reserving extra hues for semantic status (success, warning, danger). Meet **≥ 4.5:1** contrast for body, helper, and placeholder text, **≥ 3:1** for large text (≥ 24px or ≥ 18.7px bold), essential icons, and control borders, and **~1.1–1.5:1** for quiet dividers.
-- **`[Affordance & States]`**: Save the highest-contrast fill for the single next step; cap actions at 2–3 tiers whose visual weight matches consequence, isolating destructive actions clearly. Make interactive elements look clickable/tappable and static elements look static. Cover `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, and `error` states with clear progress and outcome feedback.
-- **`[Copy & Real Content]`**: Let copy carry structure: headings name the subject or outcome (cut filler taglines and explanatory subtitles that narrate an obvious UI), buttons lead with specific verbs (never vague "OK" or "Submit"), helper text explains _why_, and placeholders never repeat labels. Hold up under long names, translated strings, empty fields, dense tables, and pure-white, pure-black, or missing dynamic media.
-- **`[Precision & Visuals]`**: Eliminate 1–2px near-misses and one-off paddings or radii; nest concentric corners (`outer radius = inner radius + padding`). Optically adjust elements whose geometric center looks off (play triangles in circles, icon-plus-label padding). Keep icons in one family, stroke weight, and size scale—prefer a plain text label whenever an icon isn't faster to parse than a word—and align shadows/highlights to one top light source.
-- **`[Motion]`**: Animate only to clarify state transitions, causality, or spatial origin and destination. Keep task-flow transitions brisk and quiet (~120–220ms), save expressive motion for signature moments, and keep every flow instant and intelligible under `prefers-reduced-motion: reduce`.
-- **`[Platform & Accessibility]`**: Respect the target platform's navigation placement, window chrome, and native interaction patterns (desktop web, macOS/Windows desktop app, mobile app, mini-program) so nothing basic has to be relearned. Never rely on color alone to signal state (must read in greyscale via label, icon, or shape), and keep hit targets **≥ 24×24 CSS px** (**≥ 44×44 CSS px** on touch screens).
-- **`[Restraint & Anti-Slop]`**: Subtract before adding; every border, shadow, blur, badge, or gradient needs a clear job. Reject generic AI-generated UI tells: unmotivated purple/neon gradients and glowing glassmorphism, uppercase monospace eyebrow labels above every heading, colored left-accent borders on rounded cards, stacked multi-border containers, decorative emojis or redundant icons on ordinary text buttons, and uniform pills/badges scattered across every item.
+1. **Whole-screen read**: Squinting at each viewport, does this look like **one cohesive interface authored by a real designer**, or like **patched-together engineer boxes**? Does `read → act → next` flow naturally without awkward dead zones?
+2. **Mandatory falsification (name the weakest spot)**: Pinpoint the single ugliest, stiffest, or most cluttered spot remaining in the final screenshots. If that spot compromises legibility, collides, drowns text over a busy background, smells like Tailwind `1px`-box slop, or came from stacking local CSS patches onto a warped layout—**rework the layout now, re-screenshot, and re-read**. Never hand over a known visual defect while asking "want me to tweak this?".
+3. **Accountable delivery**: In your reply (zero self-congratulatory adjectives), state plainly in 1–2 lines which rendered viewports/states you visually inspected and what visual flaw you caught and resolved during sign-off (plus any genuine taste trade-off left for the user).
