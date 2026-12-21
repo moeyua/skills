@@ -17,7 +17,7 @@ Work on a branch, never on the default branch.
 
 ## Build each slice test-first
 
-A slice ends in something you can run, not in "the code is written". For a bug, use the `debug` skill until you have a loop that goes red on it.
+A slice ends in something you can run, not in "the code is written". For a bug, use the `debug` skill until you have a loop that goes red on it. For UI screens, components, or visual prototypes, follow the `design` skill to inspect the current UI first and sign off on the rendered result before finishing the slice.
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals. Test only at seams the user agreed to, usually in the plan. If none were agreed, propose them before writing tests, in plain terms: the function, command, endpoint, or page each test drives, and one line on what it catches and what it misses. Prefer the highest seam that still gives a tight signal.
 

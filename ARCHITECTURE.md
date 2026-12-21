@@ -40,7 +40,7 @@ explore / design ──读──▶  项目文档  ◀──写── shape / im
 - **docs** 是共用的格式库，九类项目文档的格式只在这里存一份。它可以被模型自动调用，所以其他 skill 都能调到它。
 - **setup**、**handoff**、**explain** 只能手动调用，不占常驻上下文。
 - **implement** 推送和 **release** 发版都照项目的 RELEASE.md 做，skill 里不写死 PR、预览、版本号这类按项目变化的选择。
-- **implement** 会调用 debug 和 verify；**shape** 结束时会提议用 plan 把结论写下来。
+- **implement** 会调用 debug、design 和 verify；**shape** 结束时会提议用 plan 把结论写下来。
 - **design** 读项目的 DESIGN.md 并顺着指针检查真实主题样式、基础组件与静态 UI 门禁；项目缺 DESIGN.md 时提议按 docs 的格式创建。
 
 ## 架构不变量

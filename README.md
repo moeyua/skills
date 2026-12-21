@@ -24,7 +24,7 @@ Every step works on its own. There is no required order.
 | [verify](./skills/engineering/verify/SKILL.md)       | Actually use it; label each claim measured, inferred, or guess                                               |
 | [debug](./skills/engineering/debug/SKILL.md)         | Build a loop that goes red on the bug before forming hypotheses                                              |
 | [review](./skills/engineering/review/SKILL.md)       | Two parallel reviewers: project standards and the spec                                                       |
-| [design](./skills/engineering/design/SKILL.md)       | Critique UI or guide building screens against `DESIGN.md`, live tokens/primitives, and a 10-lens baseline    |
+| [design](./skills/engineering/design/SKILL.md)       | Build, prototype, or critique UI: inspect live UI first, audit screenshots in parallel, sign off on craft    |
 | [release](./skills/engineering/release/SKILL.md)     | Tag and GitHub Release per `RELEASE.md`; confirm the deploy                                                  |
 | [docs](./skills/engineering/docs/SKILL.md)           | Formats for nine project docs: specs, PRODUCT, ARCHITECTURE, DESIGN, ROADMAP, README, GLOSSARY, ADR, RELEASE |
 | [handoff](./skills/productivity/handoff/SKILL.md)    | Compact the session into a handoff doc                                                                       |
